@@ -269,7 +269,7 @@ let package = Package(
         "crypto/x509/x_x509.cc",
         "crypto/x509/x_x509a.cc",
         "crypto/xwing/xwing.cc",
-        "err_data.cc",
+        "gen/crypto/err_data.cc",
         "ssl/bio_ssl.cc",
         "ssl/d1_both.cc",
         "ssl/d1_lib.cc",

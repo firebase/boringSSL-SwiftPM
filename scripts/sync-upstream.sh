@@ -15,6 +15,7 @@ PRESERVE=(
     "Package.swift"
     "PrivacyInfo.xcprivacy"
     "README.md"
+    ".gitignore"
     "scripts"
     "docs"
     ".github"
@@ -63,21 +64,24 @@ cleanup() {
 
     # Directories
     rm -rf rust/ infra/ fuzz/ third_party/googletest/
-    rm -rf third_party/wycheproof_testvectors/ pki/testdata/ gen/test_support/
+    rm -rf third_party/wycheproof_testvectors/ gen/test_support/
     rm -rf .swiftpm/ .bcr/ .build/
-    rm -rf util/ agents/ .agents/ bench/ third_party/benchmark/
+    rm -rf util/ agents/ .agents/ bench/ third_party/benchmark/ cmake/
+    find . \( -path "./.git" -o -path "./SwiftPMTests" \) -prune -o -type d \( -name "test" -o -name "testdata" \) -prune -exec rm -rf {} +
 
     # Files and artifacts
-    find . -type f -not -path "./.git/*" \( -name "*_test.cc" -o -name "*.go" -o -name "*.py" -o -name "*_tests.txt" -o -name "*_unittest.cc" -o -name "*test.c" -o -name "*test.h" \) -delete
+    find . -type f -not -path "./.git/*" -not -path "./SwiftPMTests/*" \( -name "*_test.cc" -o -name "*.go" -o -name "*.py" -o -name "*_tests.txt" -o -name "*_unittest.cc" -o -name "*test.c" -o -name "*test.h" -o -name "*_vectors.txt" -o -name "*test*vectors*" -o -name "test_helpers.cc" -o -name "test_helpers.h" \) -delete
+    rm -f crypto/slhdsa/*.txt
+    rm -f CMakeLists.txt go.mod go.sum
     rm -f .bazelrc .bazelignore .bazelversion BUILD.bazel MODULE.bazel MODULE.bazel.lock
-    rm -f .clang-format .clang-format-ignore .clangd .github/workflows/branch-time.yml
+    rm -f .clang-format .clang-format-ignore .clangd
     find . -not -path "./.git/*" -name ".DS_Store" -delete
 }
 
 cleanup
 
 echo "--- Verifying build ---"
-if swift build; then
+if swift build --build-tests; then
     echo "SUCCESS: Build verified."
 else
     echo "ERROR: Build failed."
