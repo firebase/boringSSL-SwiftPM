@@ -104,8 +104,8 @@ OPENSSL_EXPORT extern const CertErrorId kEkuLacksClientAuth;
 OPENSSL_EXPORT extern const CertErrorId kCertIsNotTrustAnchor;
 
 // The chain is not valid for any policy, and an explicit policy was required.
-// (Either because the relying party requested it during verificaiton, or it was
-// requrested by a PolicyConstraints extension).
+// (Either because the relying party requested it during verification, or it was
+// requested by a PolicyConstraints extension).
 OPENSSL_EXPORT extern const CertErrorId kNoValidPolicy;
 
 // The certificate is trying to map to, or from, anyPolicy.
@@ -178,6 +178,18 @@ OPENSSL_EXPORT extern const CertErrorId kIterationLimitExceeded;
 
 // Depth limit was reached during path building.
 OPENSSL_EXPORT extern const CertErrorId kDepthLimitExceeded;
+
+// The certificate is a landmark relative MTC (no signatures) but the subtree
+// was not present in `mtc_anchor`'s configured trusted subtrees.
+// (Note that this error does not include the case where the subtree is present
+// in the trusted subtrees but has the incorrect hash.)
+OPENSSL_EXPORT extern const CertErrorId kMtcLandmarkNotRecognized;
+
+// The certificate is an MTC which was verified as a standalone and had a valid
+// CA signature, but `delegate->IsCosignatureVerificationResultAcceptable`
+// returned false.
+OPENSSL_EXPORT extern const CertErrorId
+    kMtcUnacceptableCosignatureVerificationResult;
 
 }  // namespace cert_errors
 BSSL_NAMESPACE_END
